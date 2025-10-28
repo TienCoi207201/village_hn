@@ -7,22 +7,21 @@ export default function Gallery(villages) {
     <h2 class="section-title">14 Làng Nghề Nổi Tiếng</h2>
     <div class="villages-grid">
   `;
-  
-  villages.forEach(village => {
-    villagesHTML += `
-      <div class="village-card" data-id="${village.id}">
+  villages.map(item => {
+    console.log("item", item);
+    return(
+      villagesHTML +=
+      `<div class="village-card" data-id="${item.id}">
         <div class="slideshow-container">
           <div class="slides">
-            ${village.images.map(img => `
               <div class="slide">
-                <img src="${img}" alt="${village.name}" class="village-image">
+                <img src=${item.image[0]} alt=${item.name} class="village-image"/>
               </div>
-            `).join('')}
           </div>
           <div class="slide-nav">
-            ${village.images.map((_, index) => `
-              <span class="slide-dot ${index === 0 ? 'active' : ''}" data-index="${index}"></span>
-            `).join('')}
+            ${villages.map((_, index) => {
+                `<span class="slide-dot ${index === 0 ? 'active' : ''}" data-index=${index}></span>`
+            })}
           </div>
           <button class="slide-arrow prev">
             <i class="fas fa-chevron-left"></i>
@@ -32,13 +31,45 @@ export default function Gallery(villages) {
           </button>
         </div>
         <div class="village-info">
-          <h3 class="village-name">${village.name}</h3>
-          <p class="village-description">${village.description}</p>
-          <span class="village-category">${village.category}</span>
+          <h3 class="village-name">${item.name}</h3>
+          <p class="village-description">${item.description}</p>
+          <span class="village-category">${item.category}</span>
         </div>
-      </div>
-    `;
-  });
+      </div>`
+    )
+  })
+  // villages.forEach(village => {
+  //   console.log(village)
+  //   villagesHTML += `
+  //     <div class="village-card" data-id="${village.id}">
+  //       <div class="slideshow-container">
+  //         <div class="slides">
+  //           ${village.map(img => `
+  //             <div class="slide">
+  //               <img src="${img}" alt="${village.name}" class="village-image">
+  //             </div>
+  //           `).join('')}
+  //         </div>
+  //         <div class="slide-nav">
+  //           ${village.images.map((_, index) => `
+  //             <span class="slide-dot ${index === 0 ? 'active' : ''}" data-index="${index}"></span>
+  //           `).join('')}
+  //         </div>
+  //         <button class="slide-arrow prev">
+  //           <i class="fas fa-chevron-left"></i>
+  //         </button>
+  //         <button class="slide-arrow next">
+  //           <i class="fas fa-chevron-right"></i>
+  //         </button>
+  //       </div>
+  //       <div class="village-info">
+  //         <h3 class="village-name">${village.name}</h3>
+  //         <p class="village-description">${village.description}</p>
+  //         <span class="village-category">${village.category}</span>
+  //       </div>
+  //     </div>
+  //   `;
+  // });
   
   villagesHTML += '</div>';
   gallery.innerHTML = villagesHTML;

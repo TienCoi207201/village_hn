@@ -12,7 +12,9 @@ const villagesData = [
     id: 1,
     name: "Làng nghề điêu khắc gỗ Sơn Đồng",
     description: "Nổi tiếng với các sản phẩm đồ thờ, tượng gỗ tinh xảo",
-    image: "https://images.unsplash.com/photo-1585975127735-5083d68acf43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+    image: [
+      "./assets/images/Village1/image1.png",
+    ],
     location: [20.9833, 105.7667],
     category: "Thủ công mỹ nghệ"
   },

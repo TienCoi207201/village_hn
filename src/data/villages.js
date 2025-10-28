@@ -5,7 +5,10 @@ const villagesData = [
     name: "Làng nghề điêu khắc gỗ Sơn Đồng",
     description: "Nổi tiếng với các sản phẩm đồ thờ, tượng gỗ tinh xảo",
     images: [
-      "../assets/images/Village1/image1.png"
+      "../assets/images/Village1/image1.png",
+      "../assets/images/Village1/image2.png",
+      "../assets/images/Village1/image3.png",
+      "../assets/images/Village1/image4.png"
     ],
     location: [20.9833, 105.7667],
     category: "Thủ công mỹ nghệ"
